@@ -763,9 +763,9 @@ function openItem(key){const it=ITEMS[key];if(!it)return;
   document.getElementById('itemGallery').innerHTML=it.photos.map((ph,i)=>
     `<figure><img src="${ph.src}" alt="${ph.name||it.title}" loading="lazy"><figcaption>${ph.name||''}</figcaption></figure>`).join('');
   page.classList.add('open');page.setAttribute('aria-hidden','false');
-  page.scrollTop=0;document.body.style.overflow='hidden';document.body.classList.add('pre-reveal');
+  page.scrollTop=0;document.body.style.overflow='hidden';
   try{history.pushState({itemPage:key},'','#item-'+key);}catch(e){}}
-function hideItem(){page.classList.remove('open');page.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function hideItem(){page.classList.remove('open');page.setAttribute('aria-hidden','true');document.body.style.overflow='';document.body.classList.remove('pre-reveal');document.body.classList.add('revealed');}
 function closeItem(){if(history.state&&history.state.itemPage){history.back();}else{hideItem();}}
 addEventListener('popstate',()=>{if(page.classList.contains('open'))hideItem();});
 document.querySelectorAll('.item-slot').forEach(el=>{
