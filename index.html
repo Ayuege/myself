@@ -336,6 +336,68 @@
   .room-img{width:min(760px,100%);display:block;margin-left:auto;margin-right:auto;max-height:76vh;object-fit:cover;border-radius:26px;border:4px solid #fff;box-shadow:var(--shadow);margin-top:22px}
   .day{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:24px}
   .day .new-card{text-align:center}
+
+  #prologue{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#8fd0ff,#cdeffd 45%,#ffe3ec);perspective:1600px;padding:22px}
+  #prologue .book{width:min(560px,100%);aspect-ratio:3/4.1;max-height:88vh;border-radius:18px 34px 34px 18px;
+    background:linear-gradient(160deg,#fff,#ffeef6 55%,#e3f4ff);border:4px solid #fff;
+    box-shadow:24px 34px 70px rgba(50,80,150,.35),inset 14px 0 24px rgba(61,139,253,.18);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;
+    padding:36px 30px;transform-origin:left center;transition:transform 1.15s cubic-bezier(.6,.05,.25,1),opacity 1.15s ease}
+  #prologue.opening .book{transform:rotateY(-112deg);opacity:0}
+  #prologue.gone{display:none}
+  #prologue .ch{letter-spacing:.5em;text-indent:.5em;font-weight:900;color:var(--blue);font-size:.85rem}
+  #prologue h1{font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.25}
+  #prologue .sub2{font-weight:800;color:var(--ink-soft);line-height:1.9}
+  #prologue .cats{font-size:1.5rem;letter-spacing:.2em}
+  #openBook{border:none;cursor:pointer;font-size:1.1rem;font-weight:900;color:#fff;padding:16px 38px;border-radius:999px;
+    background:linear-gradient(90deg,var(--blue),var(--pink));box-shadow:0 16px 34px rgba(229,106,160,.45)}
+  #openBook:hover{transform:translateY(-2px) scale(1.03)}
+  #skipPrologue{position:absolute;right:20px;bottom:18px;border:none;background:rgba(255,255,255,.85);
+    font-weight:900;padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--ink-soft)}
+  @media (prefers-reduced-motion:reduce){#prologue .book{transition:none}}
+
+  #prologue{background:radial-gradient(circle at 50% 30%,#ffe9f4,#bfe6ff 55%,#7fb8f5)}
+  #prologue .book{position:relative;color:#fff;overflow:hidden;
+    background:linear-gradient(155deg,#2b3a6e,#4a3a7d 48%,#7a3a6e 82%,#a34a7d);
+    border:3px solid #f2c14e;
+    box-shadow:24px 34px 70px rgba(30,40,90,.5),inset 16px 0 26px rgba(0,0,0,.35),inset 0 0 0 10px rgba(242,193,78,.16),inset 0 0 60px rgba(255,158,196,.35)}
+  #prologue .book::before{content:"";position:absolute;inset:18px;border:2px solid rgba(242,193,78,.85);
+    border-radius:12px 24px 24px 12px;pointer-events:none;
+    box-shadow:inset 0 0 0 6px rgba(255,255,255,.06)}
+  #prologue .book::after{content:"✦ ✧ ✦ ✧ ✦";position:absolute;top:34px;left:0;right:0;
+    color:#ffd98a;letter-spacing:.6em;text-indent:.6em;font-size:1rem;text-shadow:0 0 12px #f2c14e}
+  #prologue .ch{color:#ffd98a;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  #prologue h1{background:linear-gradient(180deg,#fff7d6,#f2c14e 60%,#c98a2e);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));letter-spacing:.06em}
+  #prologue .sub2{color:#ffe9f4}
+  #prologue .emblem{width:104px;height:104px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:3rem;background:radial-gradient(circle at 35% 30%,#fff,#ffe3ec 55%,#c9b8ff);
+    border:3px solid #f2c14e;box-shadow:0 0 0 6px rgba(242,193,78,.25),0 14px 30px rgba(0,0,0,.35)}
+  #prologue .ribbon{position:absolute;top:0;right:44px;width:34px;height:128px;
+    background:linear-gradient(180deg,#e56aa0,#b83a74);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
+    box-shadow:0 8px 16px rgba(0,0,0,.3)}
+  #prologue .corner{position:absolute;color:#ffd98a;font-size:1.5rem;text-shadow:0 0 10px #f2c14e}
+  #prologue .c-tl{top:26px;left:30px}#prologue .c-tr{top:26px;right:30px}
+  #prologue .c-bl{bottom:26px;left:30px}#prologue .c-br{bottom:26px;right:30px}
+  #prologue .gems{letter-spacing:.45em;text-indent:.45em;font-size:1rem}
+  #openBook{background:linear-gradient(90deg,#c98a2e,#f2c14e,#e56aa0);color:#3a2a10;
+    box-shadow:0 16px 34px rgba(0,0,0,.4),inset 0 1px 0 #fff8}
+
+  #prologue .cats{display:flex;gap:2px;justify-content:center}
+  #prologue .cats svg{width:46px;height:46px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+  body.pre-reveal header,body.pre-reveal main,body.pre-reveal footer{opacity:0;transform:translateY(26px);filter:blur(8px)}
+  body.revealed header,body.revealed main,body.revealed footer{
+    transition:opacity 1.6s ease .15s,transform 1.6s ease .15s,filter 1.6s ease .15s;
+    opacity:1;transform:none;filter:none}
+  @media (prefers-reduced-motion:reduce){
+    body.pre-reveal header,body.pre-reveal main,body.pre-reveal footer{opacity:1;transform:none;filter:none}}
+
+  #prologue{transition:opacity .9s ease}
+  #prologue.fading{opacity:0;pointer-events:none}
+  body.revealed header,body.revealed main,body.revealed footer{
+    transition:opacity 2.2s ease,transform 2.2s ease,filter 2.2s ease}
 </style>
 </head>
 <body>
@@ -343,6 +405,21 @@
 <div class="sky" aria-hidden="true">
   <div class="sun"></div>
   <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+</div>
+
+
+<div id="prologue" role="dialog" aria-label="序幕">
+  <div class="book">
+    <div class="ribbon"></div><span class="corner c-tl">❦</span><span class="corner c-tr">❦</span><span class="corner c-bl">❦</span><span class="corner c-br">❦</span>
+    <div class="ch">PROLOGUE · 序幕</div>
+    <div class="emblem">⚔️</div>
+    <h1>人生冒險日誌</h1>
+    <p class="sub2">人生就像一場冒險。<br>翻開第一章，看看這位冒險者的故事。</p>
+    <div class="gems">💎 ✨ 💎 ✨ 💎</div>
+    <div class="cats"><svg viewBox="0 0 64 64" width="54" height="54" role="img" aria-label="貓"><path d="M14 26 L18 8 L30 18 Z" fill="#f59b4a"/><path d="M50 26 L46 8 L34 18 Z" fill="#f59b4a"/><path d="M17 22 L19 13 L26 18 Z" fill="#ffd6e4"/><path d="M47 22 L45 13 L38 18 Z" fill="#ffd6e4"/><ellipse cx="32" cy="38" rx="22" ry="19" fill="#ffb26b"/><path d="M26 17 L26 23 M32 15 L32 22 M38 17 L38 23" stroke="#e07f2e" stroke-width="3" stroke-linecap="round"/><path d="M19 37 Q24 31 29 37" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M35 37 Q40 31 45 37" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="17" cy="44" rx="5" ry="3.4" fill="#ffb3c8" opacity=".85"/><ellipse cx="47" cy="44" rx="5" ry="3.4" fill="#ffb3c8" opacity=".85"/><path d="M29 43 Q32 41 35 43 Q32 47 29 43" fill="#e56aa0"/><path d="M32 46 Q32 50 27 50 M32 46 Q32 50 37 50" stroke="#333" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M6 40 L16 42 M7 48 L16 46 M58 40 L48 42 M57 48 L48 46" stroke="#9aa7bd" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" width="54" height="54" role="img" aria-label="貓"><path d="M14 26 L18 8 L30 18 Z" fill="#aebdd2"/><path d="M50 26 L46 8 L34 18 Z" fill="#aebdd2"/><path d="M17 22 L19 13 L26 18 Z" fill="#ffd6e4"/><path d="M47 22 L45 13 L38 18 Z" fill="#ffd6e4"/><ellipse cx="32" cy="38" rx="22" ry="19" fill="#cfd8e6"/><path d="M26 17 L26 23 M32 15 L32 22 M38 17 L38 23" stroke="#8fa3bd" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="36" r="3.2" fill="#333"/><circle cx="40" cy="36" r="3.2" fill="#333"/><ellipse cx="17" cy="44" rx="5" ry="3.4" fill="#ffb3c8" opacity=".85"/><ellipse cx="47" cy="44" rx="5" ry="3.4" fill="#ffb3c8" opacity=".85"/><path d="M29 43 Q32 41 35 43 Q32 47 29 43" fill="#e56aa0"/><path d="M32 46 Q32 50 27 50 M32 46 Q32 50 37 50" stroke="#333" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M6 40 L16 42 M7 48 L16 46 M58 40 L48 42 M57 48 L48 46" stroke="#9aa7bd" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" width="54" height="54" role="img" aria-label="貓"><path d="M14 26 L18 8 L30 18 Z" fill="#33333f"/><path d="M50 26 L46 8 L34 18 Z" fill="#33333f"/><path d="M17 22 L19 13 L26 18 Z" fill="#ffd6e4"/><path d="M47 22 L45 13 L38 18 Z" fill="#ffd6e4"/><ellipse cx="32" cy="38" rx="22" ry="19" fill="#4a4a58"/><path d="M19 36 Q24 33 29 36" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="36" r="3.2" fill="#333"/><ellipse cx="17" cy="44" rx="5" ry="3.4" fill="#ff9ec4" opacity=".85"/><ellipse cx="47" cy="44" rx="5" ry="3.4" fill="#ff9ec4" opacity=".85"/><path d="M29 43 Q32 41 35 43 Q32 47 29 43" fill="#e56aa0"/><path d="M32 46 Q32 50 27 50 M32 46 Q32 50 37 50" stroke="#333" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M6 40 L16 42 M7 48 L16 46 M58 40 L48 42 M57 48 L48 46" stroke="#9aa7bd" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" width="54" height="54" role="img" aria-label="貓"><path d="M14 26 L18 8 L30 18 Z" fill="#e8e2d9"/><path d="M50 26 L46 8 L34 18 Z" fill="#e8e2d9"/><path d="M17 22 L19 13 L26 18 Z" fill="#ffd6e4"/><path d="M47 22 L45 13 L38 18 Z" fill="#ffd6e4"/><ellipse cx="32" cy="38" rx="22" ry="19" fill="#ffffff"/><path d="M26 17 L26 23 M32 15 L32 22 M38 17 L38 23" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/><path d="M19 36 L29 36" stroke="#333" stroke-width="3" stroke-linecap="round"/><path d="M35 36 L45 36" stroke="#333" stroke-width="3" stroke-linecap="round"/><ellipse cx="17" cy="44" rx="5" ry="3.4" fill="#ffb3c8" opacity=".85"/><ellipse cx="47" cy="44" rx="5" ry="3.4" fill="#ffb3c8" opacity=".85"/><path d="M29 43 Q32 41 35 43 Q32 47 29 43" fill="#e56aa0"/><path d="M32 46 Q32 50 27 50 M32 46 Q32 50 37 50" stroke="#333" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M6 40 L16 42 M7 48 L16 46 M58 40 L48 42 M57 48 L48 46" stroke="#9aa7bd" stroke-width="2" stroke-linecap="round"/></svg><svg viewBox="0 0 64 64" width="54" height="54" role="img" aria-label="貓"><path d="M14 26 L18 8 L30 18 Z" fill="#e8b98a"/><path d="M50 26 L46 8 L34 18 Z" fill="#e8b98a"/><path d="M17 22 L19 13 L26 18 Z" fill="#ffd6e4"/><path d="M47 22 L45 13 L38 18 Z" fill="#ffd6e4"/><ellipse cx="32" cy="38" rx="22" ry="19" fill="#f6d7b8"/><path d="M26 17 L26 23 M32 15 L32 22 M38 17 L38 23" stroke="#c98a5a" stroke-width="3" stroke-linecap="round"/><text x="17" y="41" font-size="11">♥</text><text x="34" y="41" font-size="11">♥</text><ellipse cx="17" cy="44" rx="5" ry="3.4" fill="#ffb3c8" opacity=".85"/><ellipse cx="47" cy="44" rx="5" ry="3.4" fill="#ffb3c8" opacity=".85"/><path d="M29 43 Q32 41 35 43 Q32 47 29 43" fill="#e56aa0"/><path d="M32 46 Q32 50 27 50 M32 46 Q32 50 37 50" stroke="#333" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M6 40 L16 42 M7 48 L16 46 M58 40 L48 42 M57 48 L48 46" stroke="#9aa7bd" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <button id="openBook">📖 翻開序幕</button>
+  </div>
+  <button id="skipPrologue">跳過序幕 →</button>
 </div>
 
 <header>
@@ -678,7 +755,7 @@ function openItem(key){const it=ITEMS[key];if(!it)return;
   document.getElementById('itemGallery').innerHTML=it.photos.map((ph,i)=>
     `<figure><img src="${ph.src}" alt="${ph.name||it.title}" loading="lazy"><figcaption>${ph.name||''}</figcaption></figure>`).join('');
   page.classList.add('open');page.setAttribute('aria-hidden','false');
-  page.scrollTop=0;document.body.style.overflow='hidden';
+  page.scrollTop=0;document.body.style.overflow='hidden';document.body.classList.add('pre-reveal');
   try{history.pushState({itemPage:key},'','#item-'+key);}catch(e){}}
 function hideItem(){page.classList.remove('open');page.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 function closeItem(){if(history.state&&history.state.itemPage){history.back();}else{hideItem();}}
@@ -698,6 +775,24 @@ document.getElementById('launchApp').addEventListener('click',function(e){
   if(w){e.preventDefault();}
   else{try{window.top.location.href=url;e.preventDefault();}catch(err){}}
 });
+</script>
+
+<script>
+(function(){
+  var pro=document.getElementById('prologue');
+  try{if(sessionStorage.getItem('prologueSeen')){pro.classList.add('gone');return;}}catch(e){}
+  document.body.style.overflow='hidden';document.body.classList.add('pre-reveal');
+  function closePrologue(animate){
+    try{sessionStorage.setItem('prologueSeen','1');}catch(e){}
+    if(animate){pro.classList.add('opening');window.scrollTo(0,0);
+      setTimeout(function(){pro.classList.add('fading');},1150);
+      setTimeout(function(){document.body.classList.add('revealed');},1350);
+      setTimeout(function(){pro.classList.add('gone');document.body.style.overflow='';},2300);}
+    else{pro.classList.add('gone');document.body.style.overflow='';document.body.classList.add('revealed');}
+  }
+  document.getElementById('openBook').addEventListener('click',function(){closePrologue(true);});
+  document.getElementById('skipPrologue').addEventListener('click',function(){closePrologue(false);});
+})();
 </script>
 </body>
 </html>
